@@ -6,7 +6,7 @@
 
 **v0.5 — Tool Calling & Agent Runtime Foundation**
 
-Stage 0～3 已 **COMPLETE / FROZEN**。Stage 4 学习进度为 **M4 COMPLETE**、**M5 COMPLETE / FROZEN**、**M6 COMPLETE / FROZEN**、**M7 NEXT**。
+Stage 0～3 已 **COMPLETE / FROZEN**。Stage 4 学习进度为 **M4 COMPLETE**、**M5 COMPLETE / FROZEN**、**M6 COMPLETE / FROZEN**、**M7 COMPLETE / FROZEN**、**M8 NEXT**。
 
 ---
 
@@ -71,7 +71,8 @@ Stage 4 — LangGraph + Agent Workflow
 M4 COMPLETE（学习实验）
 M5 COMPLETE / FROZEN
 M6 COMPLETE / FROZEN（Interrupt / Human-in-the-loop）
-M7 NEXT
+M7 COMPLETE / FROZEN（Reliability & Streaming）
+M8 NEXT
 ```
 
 ### v0.1 — Basic Agent Chat Platform
@@ -1819,7 +1820,9 @@ Module 8 Evaluation / Observability / Metrics 已 **COMPLETE / FROZEN**：
 
 **M6 COMPLETE / FROZEN**。科研邮件审批实验验证了动态 Interrupt、`Command(resume=...)`、修订后重新审核和草稿版本绑定。`PostgresSaver` 验证了跨进程恢复和 Thread 隔离。模拟发送在事务提交后硬退出，恢复时重用原幂等键，两次请求只产生一条发送记录。最终回归 20 项通过，其中 3 项实际使用 PostgreSQL。[M6 实验](experiments/langgraph_m6/README.md) · [正式验收](experiments/langgraph_m6/ACCEPTANCE.md)
 
-**M7 NEXT**。
+**M7 COMPLETE / FROZEN**。模拟论文报告实验验证了原生节点重试、错误路由、运行与空闲超时，以及 LangGraph v2 流。首次尝试发出的部分文本由消费者清除，重试成功后按最终 State 展示报告。检查点历史验证了失败草稿未进入 State。ChatGPT Code Review 通过，正式回归 14 项通过。 [M7 实验](experiments/langgraph_m7/README.md) · [正式验收](experiments/langgraph_m7/ACCEPTANCE.md)
+
+**M8 NEXT**。
 
 ---
 
@@ -1872,7 +1875,7 @@ COMPLETE / FROZEN
 
 Stage 0～3 及 Stage 3 Module 1～8 均已 COMPLETE / FROZEN。
 历史版本 v0.3 完成 PostgreSQL 与 LLM I/O Foundation，v0.4 完成 Unified RAG Foundation。
-Stage 4 学习进度为 M4 COMPLETE、M5 COMPLETE / FROZEN、M6 COMPLETE / FROZEN、M7 NEXT。
+Stage 4 学习进度为 M4 COMPLETE、M5 COMPLETE / FROZEN、M6 COMPLETE / FROZEN、M7 COMPLETE / FROZEN、M8 NEXT。
 
 ---
 

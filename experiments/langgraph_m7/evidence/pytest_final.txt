@@ -1,0 +1,58 @@
+M7-4 final verification | 2026-12-01
+
+## M7 full suite
+============================= test session starts =============================
+platform win32 -- Python 3.12.9, pytest-9.2.0, pluggy-1.7.0 -- F:\AI_Agent_Platform\experiments\langgraph_m5_persistence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: F:\AI_Agent_Platform
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 14 items
+
+experiments/langgraph_m7/tests/test_reliability.py::test_a1_normal_execution PASSED
+experiments/langgraph_m7/tests/test_reliability.py::test_a2_retry_restarts_generate_without_reparsing A2 lifecycle: [('attempt_started', 1), ('attempt_failed', 1), ('attempt_started', 2), ('attempt_succeeded', 2)] GenerateReport updates: [{'draft': 'Paper: Graphs\nFinding: Stable.'}]
+PASSED
+experiments/langgraph_m7/tests/test_reliability.py::test_a3_error_handler_runs_once_after_all_attempts A3 lifecycle: [('attempt_started', 1), ('attempt_failed', 1), ('attempt_started', 2), ('attempt_failed', 2), ('attempt_started', 3), ('attempt_failed', 3)] tasks: ['ParsePaper', 'GenerateReport', 'HandleFailure'] failure: {'node': 'GenerateReport', 'exception_type': 'TransientReportError', 'message': 'Fake model interrupted the draft stream.'}
+PASSED
+experiments/langgraph_m7/tests/test_reliability.py::test_a4_expected_error_is_handled_without_retry PASSED
+experiments/langgraph_m7/tests/test_reliability.py::test_a4_unknown_error_passes_through_handler_without_retry PASSED
+experiments/langgraph_m7/tests/test_reliability.py::test_a5_timeout_kind_reaches_node_error[run-timeout] A5 terminal timeout: {'node': 'GenerateReport', 'exception_type': 'NodeTimeoutError', 'message': "Node 'GenerateReport' exceeded its run timeout of 0.250s (elapsed: 0.250s).", 'timeout_kind': 'run'}
+PASSED
+experiments/langgraph_m7/tests/test_reliability.py::test_a5_timeout_kind_reaches_node_error[idle-timeout] A5 terminal timeout: {'node': 'GenerateReport', 'exception_type': 'NodeTimeoutError', 'message': "Node 'GenerateReport' exceeded its idle timeout of 0.250s without making progress (elapsed: 0.250s).", 'timeout_kind': 'idle'}
+PASSED
+experiments/langgraph_m7/tests/test_reliability.py::test_a5_heartbeats_reset_idle_deadline_but_not_run_deadline A5 heartbeats: [1, 2, 3, 4, 5] completed; same schedule without heartbeat: {'node': 'GenerateReport', 'exception_type': 'NodeTimeoutError', 'message': "Node 'GenerateReport' exceeded its idle timeout of 0.500s without making progress (elapsed: 0.500s).", 'timeout_kind': 'idle'} hard cap with heartbeat: {'node': 'GenerateReport', 'exception_type': 'NodeTimeoutError', 'message': "Node 'GenerateReport' exceeded its run timeout of 0.500s (elapsed: 0.485s).", 'timeout_kind': 'run'}
+PASSED
+experiments/langgraph_m7/tests/test_reliability.py::test_a5_timed_out_attempt_retries_and_graph_completes A5 retry after timeout: Node 'GenerateReport' exceeded its run timeout of 0.250s (elapsed: 0.266s). lifecycle: [('attempt_started', 1), ('attempt_started', 2), ('attempt_succeeded', 2)] final status: completed
+PASSED
+experiments/langgraph_m7/tests/test_streaming.py::test_b1_updates_are_node_patches_values_are_full_state PASSED
+experiments/langgraph_m7/tests/test_streaming.py::test_b2_native_messages_carry_chunks_and_node_metadata_alongside_custom PASSED
+experiments/langgraph_m7/tests/test_streaming.py::test_b3_failed_tokens_are_visible_then_discarded_before_commit PASSED
+experiments/langgraph_m7/tests/test_streaming.py::test_b4_snapshots_and_native_tasks_keep_failed_drafts_out_of_state[transient] B4 transient task: 5efef971-cc66-6574-f755-e99c5bbbceef error: None history: [(3, (), 'Paper: Graphs\nFinding: Stable.', 'Paper: Graphs\nFinding: Stable.'), (2, ('FinalizeReport',), 'Paper: Graphs\nFinding: Stable.', None), (1, ('GenerateReport',), None, None), (0, ('ParsePaper',), None, None), (-1, ('__start__',), None, None)]
+PASSED
+experiments/langgraph_m7/tests/test_streaming.py::test_b4_snapshots_and_native_tasks_keep_failed_drafts_out_of_state[exhausted] B4 exhausted task: f349ebee-6edd-d1c9-424c-514f80498734 error: TransientReportError('Fake model interrupted the draft stream.') history: [(3, (), None, None), (2, ('HandleFailure',), None, None), (1, ('GenerateReport',), None, None), (0, ('ParsePaper',), None, None), (-1, ('__start__',), None, None)]
+PASSED
+
+============================= 14 passed in 3.60s ==============================
+
+## M5 offline regression
+............                                                             [100%]
+12 passed, 7 deselected in 0.82s
+
+## M6 offline regression
+.................                                                        [100%]
+17 passed, 3 deselected in 0.84s
+
+## M4-8 offline regression
+.........                                                                [100%]
+============================== warnings summary ===============================
+experiments\langgraph_m4_integrated_agent\stdio_adapter.py:6
+  F:\AI_Agent_Platform\experiments\langgraph_m4_integrated_agent\..\..\experiments\langgraph_m4_integrated_agent\stdio_adapter.py:6: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+    from langchain.mcp import MCPAdapter
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 8.76s
+
+## M7, M5 and M6 dependency check
+No broken requirements found.
+
+## M4-8 dependency check
+No broken requirements found.

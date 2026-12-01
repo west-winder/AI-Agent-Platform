@@ -1,0 +1,7 @@
+Python 3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]
+Executable F:\AI_Agent_Platform\experiments\langgraph_m5_persistence\.venv\Scripts\python.exe
+langgraph 1.2.22
+langchain-core 1.8.1
+langgraph-checkpoint 4.3.2
+pytest 9.2.0
+No broken requirements found.
