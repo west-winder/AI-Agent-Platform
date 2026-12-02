@@ -6,7 +6,7 @@
 
 **v0.5 — Tool Calling & Agent Runtime Foundation**
 
-Stage 0～3 已 **COMPLETE / FROZEN**。Stage 4 学习进度为 **M4 COMPLETE**、**M5 COMPLETE / FROZEN**、**M6 COMPLETE / FROZEN**、**M7 COMPLETE / FROZEN**、**M8 NEXT**。
+Stage 0～3 和 Stage 4 M1～M8 已 **COMPLETE / FROZEN**。Stage 5 为 **NEXT**。 [Stage 4 知识复习手册](docs/stage4_knowledge_review.md) · [Stage 4 状态记录](docs/stage4_status.md)
 
 ---
 
@@ -68,11 +68,10 @@ Module 7 — MCP Host Integration — COMPLETE / FROZEN
 Module 8 — Evaluation / Observability / Metrics — COMPLETE / FROZEN
 
 Stage 4 — LangGraph + Agent Workflow
-M4 COMPLETE（学习实验）
-M5 COMPLETE / FROZEN
-M6 COMPLETE / FROZEN（Interrupt / Human-in-the-loop）
-M7 COMPLETE / FROZEN（Reliability & Streaming）
-M8 NEXT
+M1–M8 COMPLETE / FROZEN
+
+Stage 5 — Agent 核心知识、架构设计与面试准备
+NEXT
 ```
 
 ### v0.1 — Basic Agent Chat Platform
@@ -1814,7 +1813,9 @@ Module 8 Evaluation / Observability / Metrics 已 **COMPLETE / FROZEN**：
 
 ### Stage 4 — LangGraph + Agent Workflow
 
-**M4 COMPLETE**。学习实验已完成 LangChain 基础、LangGraph LLM 节点和工具循环，以及 RAG、MCP 和 Memory 集成。M4-8 综合实验在同一张图中验证了工具调用、回传消息、调用预算和记忆读写。离线验收通过 9 项测试，其中 MCP 通过本地 stdio Fixture 执行，模型、RAG 和 Memory 使用模拟组件。 [M4-8 实验](experiments/langgraph_m4_integrated_agent/README.md) · [测试证据](experiments/langgraph_m4_integrated_agent/evidence/pytest.txt)
+**M1～M3 COMPLETE / FROZEN**。完成基础学习及最小 Runtime 实验，M3 实测 Super-step、Send、Reducer、并行汇聚和引用子图，12 项测试通过。 [M3 实验与证据](experiments/langgraph_m3/README.md)
+
+**M4 COMPLETE / FROZEN**。学习实验已完成 LangChain 基础、LangGraph LLM 节点和工具循环，以及 RAG、MCP 和 Memory 集成。M4-8 综合实验在同一张图中验证了工具调用、回传消息、调用预算和记忆读写。离线验收通过 9 项测试，其中 MCP 通过本地 stdio Fixture 执行，模型、RAG 和 Memory 使用模拟组件。 [M4-8 实验](experiments/langgraph_m4_integrated_agent/README.md) · [测试证据](experiments/langgraph_m4_integrated_agent/evidence/pytest.txt)
 
 **M5 COMPLETE / FROZEN**。使用 `InMemorySaver` 与 `PostgresSaver` 验证了 Checkpoint 与 Thread 状态管理、跨进程持久化、`StateSnapshot` 与历史查询、Super-step 与 Pending Writes、Resume 和同步 Durability。订单实验验证了事务提交后硬退出的恢复，以及数据库唯一约束与原子写入保障的业务幂等性。[M5 实验](experiments/langgraph_m5_persistence/README.md) · [全量测试证据](experiments/langgraph_m5_persistence/evidence/pytest_part_b.txt)
 
@@ -1822,7 +1823,11 @@ Module 8 Evaluation / Observability / Metrics 已 **COMPLETE / FROZEN**：
 
 **M7 COMPLETE / FROZEN**。模拟论文报告实验验证了原生节点重试、错误路由、运行与空闲超时，以及 LangGraph v2 流。首次尝试发出的部分文本由消费者清除，重试成功后按最终 State 展示报告。检查点历史验证了失败草稿未进入 State。ChatGPT Code Review 通过，正式回归 14 项通过。 [M7 实验](experiments/langgraph_m7/README.md) · [正式验收](experiments/langgraph_m7/ACCEPTANCE.md)
 
-**M8 NEXT**。
+**M8 COMPLETE / FROZEN**。Research Report Agent 验证了父子图状态隔离、调研与审批的决策边界、修订后重新审批、失败预览清理和 SQLite 幂等保存。Review 修复后全量 24 项通过，含 2 项 PostgreSQL 跨进程专项。阶段知识总结和正式收口已完成。 [M8 实验](experiments/langgraph_m8/README.md) · [正式验收](experiments/langgraph_m8/ACCEPTANCE.md) · [阶段复习手册](docs/stage4_knowledge_review.md)
+
+### Stage 5 — Agent 核心知识、架构设计与面试准备
+
+**NEXT**。后续以收集到的真实面经为主要依据规划学习范围和模块，具体模块划分待定。
 
 ---
 
@@ -1875,7 +1880,7 @@ COMPLETE / FROZEN
 
 Stage 0～3 及 Stage 3 Module 1～8 均已 COMPLETE / FROZEN。
 历史版本 v0.3 完成 PostgreSQL 与 LLM I/O Foundation，v0.4 完成 Unified RAG Foundation。
-Stage 4 学习进度为 M4 COMPLETE、M5 COMPLETE / FROZEN、M6 COMPLETE / FROZEN、M7 COMPLETE / FROZEN、M8 NEXT。
+Stage 4 M1～M8 已 **COMPLETE / FROZEN**，Stage 5 为 **NEXT**。 [阶段状态记录](docs/stage4_status.md)
 
 ---
 
