@@ -1,0 +1,4 @@
+ postgres_version |        lab_db         | checkpoints | blobs | writes
+------------------+-----------------------+-------------+-------+--------
+ 18.4             | agent_platform_m5_lab |           0 |     0 |      0
+(1 row)

@@ -1,0 +1,5 @@
+git diff --check (working tree)
+exit: 0
+
+git -c core.autocrlf=false diff --check -- experiments/langgraph_m8 (temporary index, includes new files)
+exit: 0

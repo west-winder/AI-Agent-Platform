@@ -1,0 +1,29 @@
+=== langgraph_m4_integrated_agent ===
+F:\AI_Agent_Platform\experiments\langgraph_m4_mcp_integration\.venv\Scripts\python.exe -X utf8 -m pytest experiments/langgraph_m4_integrated_agent -q -o faulthandler_timeout=45
+.........                                                                [100%]
+============================== warnings summary ===============================
+experiments\langgraph_m4_integrated_agent\stdio_adapter.py:6
+  F:\AI_Agent_Platform\experiments\langgraph_m4_integrated_agent\..\..\experiments\langgraph_m4_integrated_agent\stdio_adapter.py:6: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+    from langchain.mcp import MCPAdapter
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 5.69s
+exit: 0
+
+=== langgraph_m5_persistence ===
+F:\AI_Agent_Platform\experiments\langgraph_m5_persistence\.venv\Scripts\python.exe -X utf8 -m pytest experiments/langgraph_m5_persistence -q -o faulthandler_timeout=45 -m not postgres
+............                                                             [100%]
+12 passed, 7 deselected in 0.61s
+exit: 0
+
+=== langgraph_m6 ===
+F:\AI_Agent_Platform\experiments\langgraph_m5_persistence\.venv\Scripts\python.exe -X utf8 -m pytest experiments/langgraph_m6 -q -o faulthandler_timeout=45 -m not postgres
+.................                                                        [100%]
+17 passed, 3 deselected in 0.74s
+exit: 0
+
+=== langgraph_m7 ===
+F:\AI_Agent_Platform\experiments\langgraph_m5_persistence\.venv\Scripts\python.exe -X utf8 -m pytest experiments/langgraph_m7 -q -o faulthandler_timeout=45
+..............                                                           [100%]
+14 passed in 3.32s
+exit: 0

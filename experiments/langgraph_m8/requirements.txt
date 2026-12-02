@@ -1,0 +1,9 @@
+langchain-core==1.8.1
+langgraph==1.2.22
+langgraph-checkpoint==4.3.2
+langgraph-checkpoint-postgres==3.2.1
+langgraph-prebuilt==1.1.2
+langsmith==0.14.17
+psycopg[binary]==3.3.9
+pydantic==2.14.3
+pytest==9.2.0

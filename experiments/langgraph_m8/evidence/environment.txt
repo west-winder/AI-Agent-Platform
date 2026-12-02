@@ -1,0 +1,21 @@
+M8验收解释器（复用 M5 实验环境）
+F:\AI_Agent_Platform\experiments\langgraph_m5_persistence\.venv\Scripts\python.exe
+Python 3.12.9
+
+langchain-core==1.8.1
+langgraph==1.2.22
+langgraph-checkpoint==4.3.2
+langgraph-checkpoint-postgres==3.2.1
+langgraph-prebuilt==1.1.2
+langgraph-sdk==0.4.14
+langsmith==0.14.17
+psycopg==3.3.9
+psycopg-binary==3.3.9
+psycopg-pool==3.3.3
+pydantic==2.14.3
+pydantic_core==2.50.4
+pytest==9.2.0
+
+python -m pip check
+No broken requirements found.
+exit: 0
